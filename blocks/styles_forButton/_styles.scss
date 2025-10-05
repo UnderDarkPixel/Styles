@@ -1,0 +1,58 @@
+/*Default*/
+.Default {
+    @include Default_Styles;
+}
+
+.Border {
+    @include Custom_Stles(100px, 30px, 10px, white, black, green);
+}
+
+.BG {
+    @include Default_Styles;
+    background-color: red;
+}
+
+.Hover {
+    @include Default_Styles;
+
+    //hover
+    &:hover {
+        background-color: gray;
+    }
+}
+
+.Text_Color {
+    @include Default_Styles;
+    color: blue;
+}
+
+.Scale {
+    @include Default_Styles;
+    transition: transform 1s ease;
+
+    //hover
+    &:hover {
+        transform: scale(1.1);
+    }
+}
+
+.Active {
+    //before
+    @include Default_Styles;
+    position: relative;
+    &::before {
+        content: "Active";
+    }
+
+    //active
+    &:active {
+        //before
+        &::before {
+            content: "";
+        }
+        //active
+        &::after {
+            content: "Actived" 
+        }
+    }
+}
